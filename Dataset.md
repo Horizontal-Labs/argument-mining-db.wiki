@@ -1,3 +1,0 @@
-# Datasets
-
-The dataset to be used consists of data from [args.me](https://www.args.me/index.html) (also available through [ir-datasets.com](https://ir-datasets.com/argsme.html)), a website that collects online debates. Additionally, we will be using an IBM dataset with a somewhat similar data structure, which can be found at [https://research.ibm.com/haifa/dept/vst/debating_data.shtml](https://research.ibm.com/haifa/dept/vst/debating_data.shtml).
