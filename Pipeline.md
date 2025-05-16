@@ -2,6 +2,8 @@
 
 This project implements an argument mining pipeline designed to analyze and classify dialogues. The system comprises the following key components:
 
+![image](https://github.com/user-attachments/assets/2af4cf32-a7ae-4080-ae1b-f4cc3ff3106a)
+
 1.  **Client:**
     * Represents a user interacting with our Argument Mining Pipeline.
     * Visits the web application (accessible at `Argument-mining.ddns.Net`).
@@ -31,4 +33,3 @@ This project implements an argument mining pipeline designed to analyze and clas
 
 In essence, the pipeline follows this flow: A user interacts with a web interface to upload a dialogue. This interface sends the dialogue to a backend API, which processes it using a machine learning model for argument mining. The results, including the classification and a visual representation, are then sent back to the user's web browser for display.
 
-![image](https://github.com/user-attachments/assets/2af4cf32-a7ae-4080-ae1b-f4cc3ff3106a)
