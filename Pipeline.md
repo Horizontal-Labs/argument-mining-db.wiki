@@ -2,7 +2,7 @@
 
 This project implements an argument mining pipeline designed to analyze and classify dialogues. The system comprises the following key components:
 
-![image](https://github.com/user-attachments/assets/2af4cf32-a7ae-4080-ae1b-f4cc3ff3106a)
+![image](https://github.com/user-attachments/assets/a0fc411e-4ae4-4cad-a958-821836d2d8f6)
 
 1.  **Client:**
     * Represents a user interacting with our Argument Mining Pipeline.
