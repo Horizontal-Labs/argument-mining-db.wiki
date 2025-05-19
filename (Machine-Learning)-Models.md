@@ -6,6 +6,7 @@ We explore different strategies to adapt language models for argument mining:
 
 ### **1. Fine-Tuning Pretrained Models**
 Objective: Adapt general-purpose models to specialize in argumentative tasks (e.g., claim detection, stance classification).
+
 **Models:**
 
 **BERT:** A bidirectional transformer model excelling at understanding context in both directions. Fine-tuned on labeled debate data, it learns to map argument components (claims, premises) to their roles.
@@ -14,7 +15,7 @@ Objective: Adapt general-purpose models to specialize in argumentative tasks (e.
 
 **Hybrid Architectures:** Combining BERT with lightweight decoders (e.g., LSTM layers) to balance accuracy and computational cost.
 
-**### Key Concepts:**
+### Key Concepts:
 
 **Transfer Learning:** Leveraging knowledge from pretraining (e.g., general language understanding) to improve argument mining with limited labeled data.
 
