@@ -23,6 +23,7 @@ Objective: Adapt general-purpose models to specialize in argumentative tasks (e.
 
 ## **2. In-Context Learning**
 **Objective:** Guide models to perform tasks using examples embedded in prompts, avoiding explicit fine-tuning.
+
 **Use Cases:**
 
 Rapid prototyping for new domains (e.g., medical debates) with no labeled data.
@@ -52,6 +53,7 @@ Struggles with complex argument structures (e.g., nested premises).
 
 ### 3. **Few-Shot Learning**
 **Objective:** Train models with minimal labeled examples (e.g., 5–20 per class).
+
 **Methods:**
 
 Metric-Based Learning: Compare input text to a small set of labeled examples using similarity metrics (e.g., cosine similarity).
