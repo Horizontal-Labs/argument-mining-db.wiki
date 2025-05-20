@@ -25,16 +25,16 @@ The following task is centered around how a productive Argument Mining Pipeline 
 To address the outlined research questions, this project explores and evaluates multiple transformer-based approaches to argument mining.
 These approaches represent different architectures of language models and learning techniques for capturing argumentative structures in text. Each will be evaluated for its effectiveness, practicality, and alignment with the project's goals. 
 
-1. **Encoder** 
+1. **Encoder**  
 These models process input text through a transformer encoder (e.g. BERT, RoBERTa) to produce contextualized token embeddings, which are then used for downstream classification tasks.  
-1.1 Multi-Task Finetuning: A single encoder is fine-tuned using multiple classification heads, each tailored to a subtask such as argument component identification (e.g., claims, premises) and relation classification (e.g., pro, con).  
-2. **Decoder**
-Decoder-only models (e.g. GPT) can be utilized through prompting to classify argument structures in a generative fashion.
-2.1 Prompting Techniques (Zero Shot / Few Shot): This approach makes use of the in-context learning abilities of LLMs by only using prompts that guide the pre-trained model to perform argument mining without additional training.  
-2.2 Multi Task Instruction-based Finetuning: The model is fine-tuned using an instruction-based format, where tasks are framed as textual commands.  
-3. **Encoder-Decoder**
+- **Multi-Task Finetuning:** A single encoder is fine-tuned using multiple classification heads, each tailored to a subtask such as argument component identification (e.g., claims, premises) and relation classification (e.g., pro, con).  
+2. **Decoder**  
+Decoder-only models (e.g. GPT) can be utilized through prompting to classify argument structures in a generative fashion.  
+- **Prompting Techniques (Zero Shot / Few Shot):** This approach makes use of the in-context learning abilities of LLMs by only using prompts that guide the pre-trained model to perform argument mining without additional training.  
+- **Multi Task Instruction-based Finetuning:** The model is fine-tuned using an instruction-based format, where tasks are framed as textual commands.  
+3. **Encoder-Decoder**  
 Encoder-Decoder Models (e.g. T5 / BART) offer an architecture for both classification and generation tasks.  
-3.1 Prompting Techniques (Zero Shot / Few Shot): Similar to decoder-only models, encoder-decoder models can be used with tailored prompts to extract argument structures, taking advantage of their ability to produce structured outputs (embeddings).  
+- **Prompting Techniques (Zero Shot / Few Shot):** Similar to decoder-only models, encoder-decoder models can be used with tailored prompts to extract argument structures, taking advantage of their ability to produce structured outputs (embeddings).  
 
 The decision on which approach will be used is going to depend on several factors and limitations taking empirical and practical factors into account. The evaluation will be guided by:
 - Quantitative evaluation of classic NLP metrics like Precision, Recall, F1-Score on benchmark datasets
