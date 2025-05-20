@@ -34,10 +34,8 @@ Decoder-only models (e.g. GPT) can be utilized through prompting to classify arg
 - **Multi Task Instruction-based Finetuning:** The model is fine-tuned using an instruction-based format, where tasks are framed as textual commands.  
 3. **Encoder-Decoder**  
 Encoder-Decoder Models (e.g. T5 / BART) offer an architecture for both classification and generation tasks.  
-- **Prompting Techniques (Zero Shot / Few Shot):** Similar to decoder-only models, encoder-decoder models can be used with tailored prompts to extract argument structures, taking advantage of their ability to produce structured outputs (embeddings).  
+- **Prompting Techniques (Zero Shot / Few Shot):** Similar to decoder-only models, encoder-decoder models can be used with tailored prompts to extract argument structures, taking advantage of their ability to produce structured outputs (embeddings).
 
-The decision on which approach will be used is going to depend on several factors and limitations taking empirical and practical factors into account. The evaluation will be guided by:
-- Quantitative evaluation of classic NLP metrics like Precision, Recall, F1-Score on benchmark datasets
-- Consideration of training and inference efficiency and hosting possibility based on available hardware ressources
-- Interference Latency (model responsiveness and suitability for a real-time application)
-- Compatibility with modular software architectures suitable for deployment and integration with visualisation frameworks
+Further information can found [here](https://github.com/Horizontal-Labs/Argument-Mining/wiki/(Machine-Learning)-Models).
+
+
