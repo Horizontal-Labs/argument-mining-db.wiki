@@ -14,11 +14,11 @@ Definitions of technical terms, concepts, and datasets used in this project.
 ## Models & Techniques
 **BERT:** A transformer-based model that reads text bidirectionally (left-to-right and right-to-left) to understand context.
 
-**GPT:** A generative transformer model that predicts text sequentially (left-to-right) for tasks like argument generation.
+**GPT:** A generative transformer model that predicts text sequentially (left-to-right) for tasks like text generation.
 
 **LSTMs:** A type of recurrent neural network (RNN) that processes sequences (e.g., text) with memory cells.
 
-**Transformer:** A neural network architecture using self-attention to process entire text sequences in parallel.
+**Transformer:** A neural network architecture using self-attention to process entire text sequences in parallel. Orginally designed as an encoder-decoder architecture (e.g. BART) for machine translation. Variants use encoders only (e.g. BERT) or decoders only (e.g. GPT). 
 
 **Attention Mechanism:** A method for models to focus on specific parts of input text when making predictions.
 
@@ -30,7 +30,13 @@ Definitions of technical terms, concepts, and datasets used in this project.
 
 **Pre-training:** Training a model on a large general dataset (e.g., Wikipedia) before fine-tuning.
 
-**In-context Learning:** Guiding models (e.g., GPT-4) using prompts with examples instead of explicit training.
+**In-context Learning:** Guiding decoder-only models (e.g., GPT) using prompts with examples instead of explicit training (fine-tuning).
+
+**Instruction Learning:** Training approach where a decoder-only language model is fine-tuned or trained to follow explicit instructions provided in the input prompt
+
+**Multitask Approach:** A fine-tuning strategy where a language model is trained simultaneously on multiple different tasks.
+
+**Classification Header:** A task-specific output layer added on top of an encoder-only model (like BERT) designed for classification tasks. Typically consists of a simple neural network layer (e.g., a linear layer) that takes the encoder’s output and maps it to class probabilities. 
 
 **Prompt Engineering:** Designing input prompts to improve model outputs (e.g., clarifying "claim" vs. "premise").
 
@@ -57,12 +63,13 @@ Definitions of technical terms, concepts, and datasets used in this project.
 
 **Encoder/Decoder:**
 
-**Encoder:** Processes input text into contextual representations.
+**Encoder:** Processes input text into contextual representations / embeddings.
 
-**Decoder:** Generates output (e.g., summaries) based on encoder outputs.
+**Decoder:** Generates output (e.g., summaries) based on input or context (e.g. encoded vectors)
+
+**Decoder-Only Transformers**: Models that use only the decoder part of the transformer architecture to both understand and generate text.
 
 **Multi-head Attention:** Using multiple attention mechanisms in parallel to capture different types of relationships.
-
 
 **Grokking:** A phenomenon where model performance suddenly improves after extended training, even after initial stagnation.
 
