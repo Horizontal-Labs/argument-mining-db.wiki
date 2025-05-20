@@ -1,6 +1,12 @@
 # Overview
 We experiment with fine-tuning pretrained models (BERT, DeepSeek) and explore in-context/few-shot learning to balance performance, computational costs, and generalization.
 
+The decision on which approach will be used is going to depend on several factors and limitations taking empirical and practical factors into account. The evaluation will be guided by:
+- Quantitative evaluation of classic NLP metrics like Precision, Recall, F1-Score on benchmark datasets
+- Consideration of training and inference efficiency and hosting possibility based on available hardware ressources
+- Interference Latency (model responsiveness and suitability for a real-time application)
+- Compatibility with modular software architectures suitable for deployment and integration with visualisation frameworks
+
 ## **Core Approaches**
 We explore different strategies to adapt language models for argument mining:
 
