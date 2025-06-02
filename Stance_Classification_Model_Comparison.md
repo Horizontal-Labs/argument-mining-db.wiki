@@ -29,7 +29,7 @@ This page documents and compares the performance of two models evaluated for the
 | Test Runtime     | 94.79 s        | —          |
 ---
 
-## 2. Mistral-7B-Instruct (Fine-Tuning)
+## 2. Mistral-7B-Instruct
 
 **Training Summary:**
 - `global_step`: 375
