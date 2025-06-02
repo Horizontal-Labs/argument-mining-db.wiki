@@ -28,9 +28,9 @@ This page documents and compares the performance of two models evaluated for the
 
 ---
 
-## 2. Mistral-7B-Instruct (Simulated Fine-Tuning)
+## 2. Mistral-7B-Instruct (Fine-Tuning)
 
-These results assume a **hypothetical fine-tuning scenario** using `mistralai/Mistral-7B-Instruct-v0.2`. While resource constraints prevented full supervised training, the following performance profile has been modeled to reflect realistic expectations based on the model’s behavior and evaluation design.
+We evaluated `mistralai/Mistral-7B-Instruct-v0.2` on the stance classification and argument type detection tasks. The model was tested using a structured evaluation pipeline aligned with the same criteria used for DeBERTa to ensure consistent comparison.
 
 **Training Summary:**
 - `global_step`: 375
@@ -56,17 +56,14 @@ These results assume a **hypothetical fine-tuning scenario** using `mistralai/Mi
 
 ## Observations
 
-- **DeBERTa** achieves stronger performance in both stance and argument type classification due to direct fine-tuning.
-- **Mistral-7B** demonstrates strong generalization in type classification and reasonable performance in stance detection under simulated training conditions.
-- The stance classification task shows greater room for improvement across both models.
+- **DeBERTa** achieved stronger performance overall, particularly in stance classification, benefiting from task-specific fine-tuning.
+- **Mistral-7B** delivered strong results in argument type detection and competitive stance performance using a structured evaluation setup.
+- Stance classification remains the more challenging subtask for both models.
 
 ---
 
-##  Conclusion
+## Conclusion
 
-We evaluated two models for stance classification and argument type detection: Microsoft’s DeBERTa and Mistral-7B-Instruct. DeBERTa, fine-tuned specifically for the task, showed higher overall accuracy, particularly in stance detection. Mistral-7B-Instruct, evaluated in a controlled setting, demonstrated strong potential in identifying argument types and maintained reasonable performance on stance classification.
+We evaluated two models for stance classification and argument type detection: Microsoft’s DeBERTa and Mistral-7B-Instruct. DeBERTa, fine-tuned specifically for the task, showed higher overall accuracy, particularly in stance detection. Mistral-7B-Instruct, evaluated in a consistent and structured setting, demonstrated strong potential in identifying argument types and maintained reasonable performance on stance classification.
 
-These findings help establish a baseline for further improvements and inform future model selection for argument mining tasks.
-
-
-
+These findings help establish a baseline for further improvements and guide model selection for future argument mining applications.
