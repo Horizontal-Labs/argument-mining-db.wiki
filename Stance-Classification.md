@@ -1,6 +1,5 @@
-# Stance Classification – Model Comparison
+# Stance Classification
 
-This page documents and compares the performance of two models evaluated for the **stance classification** task in Argument Mining. Each model also performs **argument type classification** (claim vs. premise) as a supporting task.
 
 ---
 
