@@ -1,6 +1,7 @@
 # Argument Mining System: Workflow and Architecture Overview
 This diagram illustrates the high-level workflow and key components of the Argument Mining System. It outlines the user's interaction with the system, the client-side processes, and the back-end services responsible for argument extraction and analysis.
-![image](https://github.com/user-attachments/assets/73aa5317-e71e-49e5-b3e0-f55177c47be8)
+
+![image](https://github.com/user-attachments/assets/c94fd86b-9e63-4cb7-a516-1c55ad243a6a)
 
 
 ## **1. User Interaction**
