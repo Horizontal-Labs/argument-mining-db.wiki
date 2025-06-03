@@ -3,7 +3,7 @@
 
 ---
 
-## 1. Microsoft DeBERTa (Fine-Tuned)
+##  Microsoft DeBERTa (Fine-Tuned)
 
 **Training Summary:**
 - `global_step`: 375
