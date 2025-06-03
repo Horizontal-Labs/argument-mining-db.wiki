@@ -1,35 +1,39 @@
-# Argument Mining Pipeline
+# Argument Mining System: Workflow and Architecture Overview
+This diagram illustrates the high-level workflow and key components of the Argument Mining System. It outlines the user's interaction with the system, the client-side processes, and the back-end services responsible for argument extraction and analysis.
+![image](https://github.com/user-attachments/assets/73aa5317-e71e-49e5-b3e0-f55177c47be8)
 
-This project implements an argument mining pipeline designed to analyze and classify dialogues. The system comprises the following key components:
 
-![image](https://github.com/user-attachments/assets/a0fc411e-4ae4-4cad-a958-821836d2d8f6)
+## **1. User Interaction**
+User (An user of our Argument Mining Pipeline): The process begins with a user, who is interacting with the Argument Mining System.
+Visits https://argument-mining.dbreis.net: The user initiates the process by navigating to the system's web address.
 
-1.  **Client:**
-    * Represents a user interacting with our Argument Mining Pipeline.
-    * Visits the web application (accessible at `Argument-mining.ddns.Net`).
-    * Views previously classified dialogues.
-    * Uploads new dialogues for classification by the pipeline.
+## **2. Client-Side (Browser Environment)**
+Client's Webbrowser: The user's web browser is the primary interface.
+Runs the Single Page Application (SPA): The web server delivers the SPA (HTML, JS, CSS) to the browser.
+SPA runs within the browser environment: The Single Page Application executes client-side, providing a dynamic user experience.
+Requests SPA files (HTTPS): The browser fetches the necessary SPA files from the web server using HTTPS.
+Serves Static Single Page Application HTML, JS, CSS files to client's browser: The Web Server (Nginx/Apache) is responsible for serving these static assets.
+Client Application (Javascript/Typescript e.g. Vue, Angular): The SPA itself is built using modern JavaScript frameworks.
+Handles a dialogue in a predefined form for ADAC/AIM documents and interactions with his classified ADAC/AIM permitted and their relations: This indicates that the client application manages the user interface for inputting and interacting with specific document types related to argument mining.
+Makes API calls (upload dialogue, requests) (JSON/HTTP): The client application communicates with the back-end API using JSON over HTTP for various operations like uploading documents and sending requests.
 
-2.  **Web Application (Container - NGINX/Apache):**
-    * Serves as the entry point for the Client.
-    * Delivers the static HTML, CSS, and JavaScript that constitute the Simple Page Application to the Client's web browser.
+## **3. Argument Mining System (Software System) - Backend**
+This section details the core components and their interactions within the Argument Mining System.
 
-3.  **Simple Page Application (Container - Probably TypeScript or Python):**
-    * Runs in the Client's web browser.
-    * Handles user interactions and presents a graphical user interface.
-    * Takes a dialogue as input from the user.
-    * Makes API calls (in JSON format) to the API Application to initiate the classification process.
-    * Receives the classified dialogue (potentially including stance information) and a diagram representing the argumentative structure from the API Application.
-    * Renders the classified dialogue and the diagram for the Client to view.
+### API Service (Python): This is the main entry point for client requests to the backend.
 
-4.  **API Application (Container - FastAPI Python Application):**
-    * Acts as the backend logic for the argument mining process.
-    * Provides an API endpoint to accept dialogue text (likely in JSON format) from the Simple Page Application.
-    * Houses the chosen argument mining model.
-    * Processes the input dialogue using the model to identify and classify argumentative components (e.g., claims, premises).
-    * Potentially determines the stance of arguments.
-    * Generates a structured representation of the classified dialogue and potentially a diagram of the argument structure.
-    * Returns the classified dialogue and diagram data (in JSON format) back to the Simple Page Application.
+Provides HTTP API with document allocation, dialogue data from SPA, orchestrates processing, manages user requests, and interacts with Argument Processor and Data Store: The API service acts as a central coordinator, handling incoming requests, managing document allocation, orchestrating the argument mining process, and communicating with other backend components.
+Sends dialogues for processing, gets structured argument graph data: It sends data to and receives processed information from the Argument Processor.
+Stores raw dialogues, processed argument structures (json/DBs): It interacts with the Data Store to save both raw input and the structured output of the argument mining process.
 
-In essence, the pipeline follows this flow: A user interacts with a web interface to upload a dialogue. This interface sends the dialogue to a backend API, which processes it using a machine learning model for argument mining. The results, including the classification and a visual representation, are then sent back to the user's web browser for display.
+### Argument Processor (Python): This is the core logic for argument mining.
 
+Core argument mining engine. Performs tasks like dialogue parsing, argument identification, argumentation unit classification, stance assessment and argument structure prediction. Stores structured argument graph data (i.e. json). Uses Machine Learning Models: This component is responsible for the actual argument mining tasks, including parsing, identifying arguments, classifying units, assessing stances, and predicting argument structures. It outputs structured argument graph data, typically in JSON format.
+Loads and uses models: It utilizes models provided by the Machine Learning Module.
+
+### Machine Learning Module (Models, files, alert etc.): This component manages the machine learning assets.
+
+Pre-trained or custom trained models are stored here for various linguistic and argument mining tasks. These are loaded by the Argument Processor: This module serves as a repository for all the machine learning models (both pre-trained and custom-trained) that are essential for the argument mining tasks performed by the Argument Processor.
+Data Store (MongoDB): This is the persistence layer for the system.
+
+Stores raw dialogues, processed argument structures (json/DBs): The Data Store is responsible for persistently storing the raw input dialogues as well as the structured argument graph data generated by the Argument Processor.
