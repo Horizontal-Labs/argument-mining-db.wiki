@@ -16,7 +16,6 @@ Definitions of technical terms, concepts, and datasets used in this project.
 
 **GPT:** A generative transformer model that predicts text sequentially (left-to-right) for tasks like text generation.
 
-**LSTMs:** A type of recurrent neural network (RNN) that processes sequences (e.g., text) with memory cells.
 
 **Transformer:** A neural network architecture using self-attention to process entire text sequences in parallel. Orginally designed as an encoder-decoder architecture (e.g. BART) for machine translation. Variants use encoders only (e.g. BERT) or decoders only (e.g. GPT). 
 
