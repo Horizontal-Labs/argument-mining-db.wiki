@@ -9,15 +9,21 @@ Definitions of technical terms, concepts, and datasets used in this project.
 
 **Stance:** The position of an argument (pro/con) relative to a topic.
 
-**Support/Attack Relationships:** How premises either back up (support) or oppose (attack) claims.
 
 ## Models & Techniques
-**BERT:** A transformer-based model that reads text bidirectionally (left-to-right and right-to-left) to understand context.
+**LM (Language Model):** Model trained to predict the probability of word sequences. Traditional LMs (e.g., n-gram models) are simpler statistical systems, while modern LMs use neural networks (e.g. BERT).
 
-**GPT:** A generative transformer model that predicts text sequentially (left-to-right) for tasks like text generation.
-
+**LLM (Large Language Model):** A type of neural language model with billions of parameters, trained on massive text corpora to perform a wide range of tasks such as text generation, summarization, and reasoning (e.g., GPT-4, LLaMA).
 
 **Transformer:** A neural network architecture using self-attention to process entire text sequences in parallel. Orginally designed as an encoder-decoder architecture (e.g. BART) for machine translation. Variants use encoders only (e.g. BERT) or decoders only (e.g. GPT). 
+
+**Encoder**: In the context of NLP, a neural network component that processes input text and transforms it to a numerical representation (e.g. embedding)
+
+**Decoder**: In the context of NLP, a neutral network component that takes an encoded representation and generates an output sequence (e.g. predicted text as in translations)
+
+**BERT:** An encoder-only transformer-based model that reads text bidirectionally (left-to-right and right-to-left) to understand context.
+
+**GPT:** A decoder-only transformer model that predicts text sequentially (left-to-right) for tasks like text generation.
 
 **Attention Mechanism:** A method for models to focus on specific parts of input text when making predictions.
 
@@ -27,7 +33,9 @@ Definitions of technical terms, concepts, and datasets used in this project.
 
 **Fine-tuning:** Adapting a pre-trained model (e.g., BERT) to a specific task (e.g., claim detection).
 
-**Pre-training:** Training a model on a large general dataset (e.g., Wikipedia) before fine-tuning.
+**PEFT (Parameter-Efficient Fine-Tuning):** Techniques that adapt large language models to new tasks without retraining all parameters, reducing computation and memory requirements.
+
+**LoRa (LOw-Rank Adaptation):** A PEFT technique for LLMs, not all model weights get updated. It only injects small trainable matrices into certain layers. That reduces memory and computation costs.
 
 **In-context Learning:** Guiding decoder-only models (e.g., GPT) using prompts with examples instead of explicit training (fine-tuning).
 
@@ -50,36 +58,10 @@ Definitions of technical terms, concepts, and datasets used in this project.
 
 **Domain Adaptation:** Adjusting models to perform well on data from new domains (e.g., politics → law).
 
-**Datasets**
-**args.me Corpus:** A large collection of structured debates with labeled claims and premises.
-
-**IBM Datasets:** Argument mining datasets from IBM’s Project Debater, focusing on evidence detection and stance classification.
-
-
-
-## Technical Terms
-
-
-**Encoder/Decoder:**
-
-**Encoder:** Processes input text into contextual representations / embeddings.
-
-**Decoder:** Generates output (e.g., summaries) based on input or context (e.g. encoded vectors)
-
-**Decoder-Only Transformers**: Models that use only the decoder part of the transformer architecture to both understand and generate text.
-
-**Multi-head Attention:** Using multiple attention mechanisms in parallel to capture different types of relationships.
-
-**Grokking:** A phenomenon where model performance suddenly improves after extended training, even after initial stagnation.
 
 ## Challenges & Ethics
-**Bias:** Unfair model behavior due to skewed training data (e.g., favoring majority viewpoints).
+**Bias:** Unfair model behaviour due to skewed training data (e.g., favouring majority viewpoints).
 
 **Overfitting:** When a model memorizes training data but fails to generalize to new examples.
 
 **Noisy Text:** Unstructured or informal language (e.g., social media posts) that complicates argument detection.
-
-## Miscellaneous
-**Hybrid Approaches:** Combining rule-based systems (e.g., logic rules) with machine learning models.
-
-**Rule-based NLP:** Systems relying on handcrafted rules (e.g., "if sentence contains 'therefore', label as claim").
