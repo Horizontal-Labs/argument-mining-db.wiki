@@ -41,7 +41,8 @@ In *Proceedings of EACL 2017: Long Papers.*
 ---
 
 ## Database Schema
-Our schema is designed to capture argumentative structures from both datasets.  
+The schema is designed to capture argumentative structures from both datasets.
+
 ![Database Schema](https://github.com/Horizontal-Labs/argument-mining-db/blob/main/Schema%20AM.drawio.png)
 
 It centers on **Argumentative Discourse Units (ADUs)**, topics (domains), and their relationships.
@@ -55,8 +56,6 @@ The schema supports flexible querying, such as:
 - Retrieving all pro/con arguments for a given topic  
 - Mapping relationships between arguments  
 - Combining datasets under a shared structure  
-
-*(see schema diagram in repository for details: `Schema AM.drawio.png`)*  
 
 ---
 
@@ -76,7 +75,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Example Usage 
+### Example Usage 
 ```python
 from db import get_engine, get_session, get_adu
 
@@ -87,6 +86,8 @@ session = get_session()
 adus = session.query(get_adu()).all()
 print(adus[:5])
 ```
+---
+
 ## Development Notes
 * Database migrations are handled with Alembic.
 * Container setup is available via Docker Compose (`docker-compose.yaml`) with MySQL + PhpMyAdmin.
